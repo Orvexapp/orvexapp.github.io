@@ -9,55 +9,74 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#080b18;--line:rgba(255,170,80,.28);--text:#eef0f8;--soft:#b3b8d4;--sun:#ffc23d;--ember:#ff6a1f}
+:root{--ink:#070914;--line:rgba(255,170,80,.3);--text:#eef0f8;--soft:#b3b8d4;--sun:#ffc23d;--ember:#ff6a1f}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--ink);color:var(--text);font:17px/1.7 Manrope,system-ui,sans-serif}
-body.nogl{background:radial-gradient(circle at 15% 50%,rgba(255,122,31,.3),transparent 40%),var(--ink)}
 a{color:var(--sun)}a:focus-visible,button:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:4px}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .spacer{height:calc(var(--n) * 100vh)}
-header{position:fixed;top:0;left:0;right:0;z-index:20;padding:18px 22px;pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:18px 22px}
 nav{display:flex;justify-content:space-between;align-items:center}
-nav a{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:10px;font:700 21px Unbounded,sans-serif;color:#fff;text-decoration:none}.brand img{width:34px;height:34px}
 .links a{margin-left:22px;text-decoration:none;color:var(--soft);font-weight:500}.links a:hover{color:#fff}
-.panel{position:fixed;left:0;top:0;z-index:10;width:min(470px,40vw);padding:30px 32px;border-radius:24px;
-  background:linear-gradient(155deg,rgba(40,30,40,.62),rgba(12,14,32,.72));border:1px solid var(--line);
+.panel{position:fixed;left:0;top:0;z-index:10;width:min(440px,36vw);padding:28px 30px;border-radius:22px;
+  background:linear-gradient(155deg,rgba(46,32,36,.6),rgba(10,12,30,.74));border:1px solid var(--line);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
   opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity}
-.panel::before{content:"";position:absolute;left:-58px;top:50%;width:58px;height:1px;background:linear-gradient(90deg,transparent,var(--sun))}
-.panel::after{content:"";position:absolute;left:-4px;top:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun)}
-h1,h2{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
-h1{font-size:clamp(30px,3.6vw,50px);line-height:1.05}
-h2{font-size:clamp(24px,2.8vw,38px);line-height:1.1}
-.panel p{color:var(--soft);font-size:clamp(15px,1.3vw,18px);margin:0}
+.panel::before{content:"";position:absolute;left:50%;bottom:-70px;width:1px;height:70px;background:linear-gradient(var(--sun),transparent)}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
+h1{font-size:clamp(28px,3.3vw,48px);line-height:1.05}
+h2{font-size:clamp(23px,2.6vw,36px);line-height:1.1}
+.panel p{color:var(--soft);font-size:clamp(15px,1.25vw,18px);margin:0}
 .status{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--soft);font-size:14px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,194,61,.18)}
 .approve{display:inline-block;margin-top:22px;background:var(--sun);color:var(--ink);font:700 15px Manrope,sans-serif;padding:10px 20px;border-radius:999px;box-shadow:0 8px 30px rgba(255,194,61,.45)}
 .final{position:fixed;inset:0;z-index:12;display:grid;place-items:center;text-align:center;padding:0 22px;opacity:0;visibility:hidden;pointer-events:none}
 .final img{width:76px;margin-bottom:18px;border-radius:20px}
 .final h2{font-size:clamp(34px,6vw,76px);line-height:1.02;margin-bottom:16px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
-.final p{color:#ffe9cf;font-size:clamp(16px,1.8vw,20px);margin:0 auto;max-width:30em}
-.foot{margin-top:28px;font-size:14px;color:#ffe9cf}.foot a{color:#ffe9cf;margin:0 10px}
-.flash{position:fixed;inset:0;z-index:11;pointer-events:none;background:radial-gradient(circle,#ffd27a,#ff7a1f 45%,rgba(255,90,20,0) 75%);opacity:0}
+.final p{color:#ffe2c2;font-size:clamp(16px,1.8vw,20px);margin:0 auto;max-width:30em}
+.down{margin-top:30px;color:#ffe2c2;font-size:14px}
+.flash{position:fixed;inset:0;z-index:11;pointer-events:none;background:radial-gradient(circle,#ffe0a0,#ff7a1f 45%,rgba(255,90,20,0) 78%);opacity:0}
+.more{position:relative;z-index:15;background:linear-gradient(180deg,rgba(7,9,20,0),var(--ink) 140px);padding:160px 22px 40px}
+.more .wrap{max-width:1080px;margin:auto}
+.more h2{font-size:clamp(28px,4vw,48px)}
+.more .lead{color:var(--soft);max-width:36em;margin:0 0 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:1px solid rgba(255,255,255,.1)}
+.grid div{padding:26px 26px 26px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.grid h3{font-size:18px;margin-bottom:8px}.grid p{color:var(--soft);margin:0;font-size:16px}
+.contact{margin-top:70px;padding:36px;border-radius:24px;background:linear-gradient(135deg,rgba(255,106,31,.16),rgba(255,194,61,.06));border:1px solid var(--line)}
+.contact p{color:var(--soft);margin:0}
+footer{margin-top:60px;padding:24px 0 10px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--soft);font-size:14px}
+footer a{color:var(--soft);margin-left:18px}
 .hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;color:var(--soft);font-size:14px;display:flex;align-items:center;gap:8px;pointer-events:none}
 .hint b{width:18px;height:28px;border:2px solid rgba(179,184,212,.4);border-radius:10px;position:relative}
 .hint b::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--sun);animation:dot 1.6s infinite}
 @keyframes dot{to{transform:translateY(9px);opacity:0}}
-.bar{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
-.bar button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid var(--soft);background:transparent;cursor:pointer;transition:background .3s,height .3s}
-.bar button.on{background:var(--sun);border-color:var(--sun);height:26px;border-radius:6px}
+body.nogl #gl,body.nogl .hint,body.nogl .spacer{display:none}
+body.nogl{background:radial-gradient(circle at 0% 30%,rgba(255,122,31,.35),transparent 45%),var(--ink)}
+body.nogl .panel{position:relative;opacity:1;visibility:visible;margin:120px auto 0;width:min(560px,calc(100vw - 40px))}
+body.nogl .final{position:relative;opacity:1;visibility:visible;min-height:60vh}
 @media (max-width:820px){
-  .panel{width:calc(100vw - 40px);padding:22px 22px;border-radius:20px}
-  .panel::before,.panel::after{display:none}
-  .hint{bottom:12px;font-size:12px}.bar{right:8px}
+  .panel{width:calc(100vw - 40px);padding:22px;border-radius:20px}.panel::before{display:none}
+  .hint{bottom:12px;font-size:12px}.links a{margin-left:14px}
+  .more{padding-top:110px}.contact{padding:24px}
 }
 @media (prefers-reduced-motion:reduce){.hint b::after{animation:none}}
+
+/* write-ups ride beside the debris: small, no boxes, the scene stays visible */
+.panel{width:min(330px,34vw);padding:10px 14px 10px 22px;border:0;border-radius:14px;background:radial-gradient(ellipse at 30% 50%,rgba(7,9,20,.6),rgba(7,9,20,0) 72%);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}
+.panel::before{left:0;top:6px;bottom:6px;width:2px;height:auto;background:linear-gradient(var(--sun),rgba(255,106,31,0))}
+.panel h1{font-size:clamp(22px,2.4vw,34px);margin-bottom:8px}
+.panel h2{font-size:clamp(18px,1.8vw,26px);margin-bottom:8px}
+.panel p{font-size:clamp(13px,1vw,15px);line-height:1.55;color:#d6d9ea}
+.panel .status{margin-top:12px;padding:5px 11px;font-size:12px;background:rgba(7,9,20,.45)}
+.panel .approve{margin-top:12px;padding:7px 15px;font-size:13px}
+@media (max-width:820px){.panel{width:min(250px,64vw);padding-left:16px}.panel::before{display:block}.panel h1{font-size:21px}.panel h2{font-size:17px}.panel p{font-size:13px}}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
-<header><nav><a class="brand" href="index.html"><img src="logo.png" alt="">Orvex</a><div class="links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></nav></header>
+<header id="hdr"><nav><a class="brand" href="index.html"><img src="logo.png" alt="">Orvex</a><div class="links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></nav></header>
 
 <section class="panel"><h1>Your channel, on autopilot.</h1><p>Orvex makes complete short videos for your channel on its own, and posts them to YouTube and TikTok when you say yes.</p><span class="status"><i></i>In private testing</span></section>
 <section class="panel"><h2>Ideas arrive when you want them.</h2><p>Pick a time that suits your day. Fresh ideas for your niche will be waiting.</p></section>
@@ -66,11 +85,22 @@ h2{font-size:clamp(24px,2.8vw,38px);line-height:1.1}
 <section class="panel"><h2>Nothing goes live without your yes.</h2><p>One tap to approve. Orvex posts it at the best time for your viewers.</p><span class="approve">Approve</span></section>
 
 <div class="flash" id="flash"></div>
-<section class="final" id="final"><div><img src="logo.png" alt=""><h2>Opening soon.</h2><p>Orvex is in private testing with its first creators.</p><div class="foot">© 2026 Orvex<a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div></div></section>
-
-<div class="hint" id="hint"><b></b>Scroll to travel the orbit</div>
-<div class="bar" id="bar" aria-label="Sections"></div>
+<section class="final" id="final"><div><img src="logo.png" alt=""><h2>Opening soon.</h2><p>Orvex is in private testing with its first creators.</p><div class="down">Keep scrolling for more</div></div></section>
+<div class="hint" id="hint"><b></b>Scroll to explore</div>
 <div class="spacer" id="spacer"></div>
+
+<section class="more" id="more"><div class="wrap">
+  <h2>More about Orvex</h2>
+  <p class="lead">A creator tool that runs your short-form channel for you, while you keep the final say.</p>
+  <div class="grid">
+    <div><h3>What it does</h3><p>Turns ideas into finished short videos, with voice, visuals and captions.</p></div>
+    <div><h3>Who it is for</h3><p>Creators and small teams who want to post every day without spending every day editing.</p></div>
+    <div><h3>Where it posts</h3><p>YouTube and TikTok, at the times your audience is most active.</p></div>
+    <div><h3>Your control</h3><p>Every video waits for your approval. You can reject or redo anything.</p></div>
+  </div>
+  <div class="contact"><h3>Contact us</h3><p>Our contact details will be published here soon.</p></div>
+  <footer><span>© 2026 Orvex</span><span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></span></footer>
+</div></section>
 
 <script>/**
  * @license
@@ -81,169 +111,195 @@ h2{font-size:clamp(24px,2.8vw,38px);line-height:1.1}
 </script>
 <script>
 (() => {
-  const panels = [...document.querySelectorAll('.panel')], K = panels.length, N = K + 1;
-  document.getElementById('spacer').style.setProperty('--n', N);
-  const finalEl = document.getElementById('final'), flash = document.getElementById('flash'), hint = document.getElementById('hint');
+  const panels = [...document.querySelectorAll('.panel')], K = panels.length;
+  const T_ROCKET = K - 1 + .35, ROCKET_LEN = 2.0, T_FINAL = T_ROCKET + ROCKET_LEN - .25, TOTAL = T_FINAL + 1.2;
+  document.getElementById('spacer').style.setProperty('--n', TOTAL);
+  const finalEl = document.getElementById('final'), flash = document.getElementById('flash'), hint = document.getElementById('hint'), hdr = document.getElementById('hdr');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobile = () => innerWidth <= 820;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
-
-  const bar = document.getElementById('bar');
-  for (let i = 0; i < N; i++) { const b = document.createElement('button'); b.setAttribute('aria-label', 'Go to section ' + (i + 1));
-    b.onclick = () => scrollTo({ top: i * innerHeight, behavior: 'smooth' }); bar.appendChild(b); }
-  const dots = [...bar.children];
-  let target = 0, p = 0;
-  addEventListener('scroll', () => { target = scrollY / innerHeight; }, { passive: true }); target = scrollY / innerHeight;
-
-  function showFinal(q) {
-    const f = clamp((q - .78) / .22);
-    finalEl.style.opacity = f; finalEl.style.visibility = f > .01 ? 'visible' : 'hidden'; finalEl.style.pointerEvents = f > .6 ? 'auto' : 'none';
-    finalEl.firstElementChild.style.transform = `scale(${lerp(.85, 1, ease(f))})`;
-    flash.style.opacity = reduce ? 0 : (Math.max(0, 1 - Math.abs(q - .8) / .14) * .95).toFixed(3);
-  }
-  function common() {
-    const i = Math.round(p); dots.forEach((b, k) => b.classList.toggle('on', k === i));
-    hint.style.opacity = clamp(1 - p * 3);
-  }
-
+  let target = scrollY / innerHeight, p = target;
+  addEventListener('scroll', () => { target = scrollY / innerHeight; }, { passive: true });
   const glOK = window.THREE && (() => { try { return !!document.createElement('canvas').getContext('webgl'); } catch (e) { return false; } })();
-  if (!glOK) {
-    document.body.classList.add('nogl');
-    const loop = () => { p = target;
-      panels.forEach((el, i) => { const o = clamp(1 - Math.abs(p - i) * 1.8);
-        el.style.opacity = o; el.style.visibility = o > .01 ? 'visible' : 'hidden';
-        el.style.transform = `translate(${mobile() ? 20 : innerWidth * .45}px, ${innerHeight * (mobile() ? .55 : .3) - (p - i) * 80}px)`; });
-      showFinal(clamp(p - (N - 2))); common(); requestAnimationFrame(loop); };
-    loop(); return;
+  if (!glOK) { document.body.classList.add('nogl'); return; }
+
+  function overlays(r) {
+    const h = clamp(1 - p * 1.6); hdr.style.opacity = h; hdr.style.pointerEvents = h > .3 ? 'auto' : 'none';
+    hint.style.opacity = clamp(1 - p * 3);
+    const f = clamp((p - T_FINAL) / .45), out = clamp((p - (TOTAL - .6)) / .6);
+    finalEl.style.opacity = (f * (1 - out)).toFixed(3); finalEl.style.visibility = f > .01 && out < .99 ? 'visible' : 'hidden';
+    finalEl.firstElementChild.style.transform = `scale(${lerp(.82, 1, ease(f))}) translateY(${-out * 80}px)`;
+    flash.style.opacity = reduce ? 0 : (Math.max(0, 1 - Math.abs(r - .93) / .07) * .9).toFixed(3);
   }
 
   const canvas = document.getElementById('gl');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setClearColor(0x080b18, 1);
-  const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x080b18, .018);
-  const camera = new THREE.PerspectiveCamera(42, 1, .05, 300);
-  const SUN = new THREE.Color(0xffc23d);
-
-  const sys = new THREE.Group(); scene.add(sys);
-  const carousel = new THREE.Group(); sys.add(carousel);
-
+  renderer.setClearColor(0x070914, 1);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, .05, 600);
+  const LIGHT = new THREE.Vector3(1, .25, .45).normalize();
   function glowTex(stops) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
     const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); stops.forEach(([o, col]) => r.addColorStop(o, col)); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
-  const gOrange = glowTex([[0, 'rgba(255,170,60,1)'], [.35, 'rgba(255,110,30,.45)'], [1, 'rgba(255,80,20,0)']]);
+  const gOrange = glowTex([[0, 'rgba(255,190,80,1)'], [.3, 'rgba(255,120,30,.5)'], [1, 'rgba(255,80,20,0)']]);
   const gWhite = glowTex([[0, 'rgba(255,255,255,1)'], [1, 'rgba(255,255,255,0)']]);
   const sprite = (tex, s, o) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: o })); m.scale.set(s, s, 1); return m; };
 
-  // the sun: the Orvex play button
-  const sun = new THREE.Mesh(new THREE.SphereGeometry(1.6, 64, 64), new THREE.MeshStandardMaterial({ color: 0x1a1d3c, roughness: .3, metalness: .4, emissive: 0x2a1240 }));
-  sys.add(sun);
-  const tri = new THREE.Shape(); tri.moveTo(-.45, .62); tri.lineTo(.68, 0); tri.lineTo(-.45, -.62); tri.closePath();
-  const play = new THREE.Mesh(new THREE.ShapeGeometry(tri), new THREE.MeshBasicMaterial({ color: 0xffc23d })); play.position.z = 1.64;
-  const playPivot = new THREE.Group(); playPivot.add(play); scene.add(playPivot);
-  const halo = sprite(gOrange, 14, .8); sys.add(halo);
-  const sunRing = new THREE.Mesh(new THREE.TorusGeometry(2.7, .09, 24, 200), new THREE.ShaderMaterial({
-    uniforms: { uT: { value: 0 } },
-    vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-    fragmentShader: 'uniform float uT; varying vec2 vUv; void main(){ vec3 a=vec3(1.0,.42,.12), b=vec3(1.0,.76,.24); float t=fract(vUv.x+uT*.05); gl_FragColor=vec4(mix(a,b,abs(t*2.0-1.0))*1.4,1.0); }' }));
-  sys.add(sunRing);
-
-  // rings around the sun
-  const R = 6.2, rings = [];
-  [[3.4, .2, .1, .35, 0x8f96c8, .3], [R, 0, 0, 0, 0xff9a3c, .55], [8.6, .5, -.25, -.18, 0x8f96c8, .25], [11.5, -.3, .4, .1, 0xff9a3c, .18]].forEach(([r, rx, ry, sp, c, o], i) => {
-    const g = new THREE.Group(); g.rotation.set(rx, ry, 0);
-    g.add(new THREE.Mesh(new THREE.TorusGeometry(r, i === 1 ? .025 : .014, 6, 300), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o })));
-    if (i !== 1) { const moon = new THREE.Mesh(new THREE.SphereGeometry(.14, 16, 16), new THREE.MeshBasicMaterial({ color: i === 3 ? 0xffc23d : 0xffffff }));
-      moon.add(sprite(i === 3 ? gOrange : gWhite, 1.2, .8)); moon.position.x = r; g.add(moon); }
-    (i === 1 ? carousel : sys).add(g); rings.push({ g, sp, mat: g.children[0].material, o });
+  // the planet, with the play button painted on its face
+  const PR = 10, FACE = new THREE.Vector3(.55, .16, .82).normalize();
+  const planetMat = new THREE.ShaderMaterial({
+    uniforms: { uL: { value: LIGHT }, uF: { value: FACE }, uT: { value: 0 } },
+    vertexShader: 'varying vec3 vN; varying vec3 vW; void main(){ vN=normalize(position); vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
+    fragmentShader: `uniform vec3 uL; uniform vec3 uF; uniform float uT; varying vec3 vN; varying vec3 vW;
+      void main(){
+        vec3 n=normalize(vN);
+        float sw=sin(atan(n.z,n.x)*2.0+uT*.03)*.08;
+        float b1=sin((n.y+sw)*34.0)*.5+.5, b2=sin((n.y-sw*.5)*91.0)*.5+.5, b3=sin(n.y*9.0+1.3)*.5+.5;
+        vec3 base=mix(vec3(.50,.33,.16),vec3(.93,.76,.50),b3*.6+b1*.3+b2*.1);
+        base=mix(base,vec3(.98,.86,.64),smoothstep(.55,.9,b1)*.25);
+        float dif=max(dot(n,uL),0.0);
+        vec3 col=base*(.05+pow(dif,.8)*1.15);
+        vec3 V=normalize(cameraPosition-vW); float fr=pow(1.0-max(dot(n,V),0.0),4.0);
+        col+=vec3(1.0,.6,.25)*fr*.5*dif;
+        vec3 u=normalize(cross(vec3(0.0,1.0,0.0),uF)); vec3 v=cross(uF,u);
+        if(dot(n,uF)>0.0){ vec2 q=vec2(dot(n,u),dot(n,v))/0.36;
+          float tri=step(-0.42,q.x)*step(abs(q.y),(0.62-q.x)*0.62);
+          float ring=step(-0.5,q.x)*step(abs(q.y),(0.72-q.x)*0.62)-tri;
+          col=mix(col,vec3(.08,.09,.2),tri*.92);
+          col=mix(col,vec3(1.0,.5,.12)*(.6+dif),max(ring,0.0)*.95); }
+        gl_FragColor=vec4(col,1.0); }`
   });
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(PR, 96, 96), planetMat); scene.add(planet);
+  const atmo = sprite(gOrange, PR * 2.6, .16); scene.add(atmo);
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(PR * .97, 64, 64), new THREE.ShaderMaterial({ side: THREE.BackSide,
+    vertexShader: 'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: 'varying vec3 vP; void main(){ vec3 n=normalize(vP); float h=n.y*.5+.5; float s=pow(abs(sin(atan(n.z,n.x)*14.0+n.y*9.0)),24.0); vec3 c=mix(vec3(.06,.02,.05),vec3(.4,.12,.04),pow(h,1.5))+s*vec3(.25,.1,.03); gl_FragColor=vec4(c,1.0); }' })));
 
-  // dust belt
-  const dustN = innerWidth < 700 ? 700 : 1600, dp = new Float32Array(dustN * 3), dc = new Float32Array(dustN * 3);
-  for (let i = 0; i < dustN; i++) { const a = Math.random() * Math.PI * 2, r = R + (Math.random() - .5) * 1.6, z = (Math.random() - .5) * .9;
-    dp.set([Math.cos(a) * r, Math.sin(a) * r, z], i * 3); const c = Math.random() < .35 ? SUN : new THREE.Color(0x9aa0d0); dc.set([c.r, c.g, c.b], i * 3); }
-  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3)); dg.setAttribute('color', new THREE.BufferAttribute(dc, 3));
-  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ size: .05, vertexColors: true, transparent: true, opacity: .8, depthWrite: false })); carousel.add(dust);
+  // Saturn-style rings
+  const ringSys = new THREE.Group(); ringSys.rotation.x = .06; ringSys.rotation.z = .1; scene.add(ringSys);
+  const RIN = 13, ROUT = 25;
+  const ringMat = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false, uniforms: { uO: { value: 1 } },
+    vertexShader: 'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: `uniform float uO; varying vec3 vP;
+      float h(float x){ return fract(sin(x*127.1)*43758.5453); }
+      void main(){ float r=length(vP.xy); float t=(r-13.0)/12.0;
+        float b=floor(t*38.0); float a=.25+.75*h(b); a*=smoothstep(0.0,.06,t)*smoothstep(1.0,.9,t);
+        if(t>.42&&t<.47) a*=.08; if(t>.74&&t<.77) a*=.15;
+        vec3 c=mix(vec3(.62,.5,.36),vec3(.95,.86,.7),h(b+7.0)*.6+t*.3); c=mix(c,vec3(1.0,.6,.25),.18);
+        gl_FragColor=vec4(c,a*.85*uO); }` });
+  const ringMesh = new THREE.Mesh(new THREE.RingGeometry(RIN, ROUT, 256, 1), ringMat); ringMesh.rotation.x = -Math.PI / 2; ringSys.add(ringMesh);
+  const dustN = innerWidth < 700 ? 1500 : 3500, dp = new Float32Array(dustN * 3);
+  for (let i = 0; i < dustN; i++) { const a = Math.random() * 6.283, r = RIN + Math.random() * (ROUT - RIN); dp.set([Math.cos(a) * r, (Math.random() - .5) * .35, Math.sin(a) * r], i * 3); }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ size: .06, color: 0xffe2b0, transparent: true, opacity: .55, depthWrite: false })); ringSys.add(dust);
 
-  // rocks that carry the displays
-  const STEP = Math.PI * 2 / 7;
-  function rockGeo(seed, r) {
-    const g = new THREE.IcosahedronGeometry(r, 2), a = g.attributes.position, v = new THREE.Vector3();
-    for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); const n = Math.sin(v.x * 3.1 + seed) * Math.cos(v.y * 2.7 - seed) * Math.sin(v.z * 3.7 + seed * 2);
-      v.multiplyScalar(1 + n * .22); a.setXYZ(i, v.x, v.y, v.z); }
-    g.computeVertexNormals(); return g;
-  }
-  const rockMat = new THREE.MeshStandardMaterial({ color: 0x3a3550, roughness: .95, metalness: .05, flatShading: true });
-  const rocks = []; let lastGlow;
-  for (let k = 0; k < N; k++) {
-    const last = k === N - 1, size = last ? 1.05 : .62 + (k % 2) * .1;
-    const pivot = new THREE.Group(); pivot.rotation.z = -k * STEP; carousel.add(pivot);
-    const rock = new THREE.Mesh(rockGeo(k * 1.7 + 1, size), last ? new THREE.MeshStandardMaterial({ color: 0x4a2a24, roughness: .8, flatShading: true, emissive: 0x5a1a00 }) : rockMat);
-    rock.position.x = R; pivot.add(rock);
-    const glw = sprite(gOrange, size * (last ? 6 : 3.2), last ? .75 : .35); glw.position.x = R; pivot.add(glw); if (last) lastGlow = glw;
-    if (last) {
-      rock.add(new THREE.Mesh(new THREE.SphereGeometry(size * .9, 48, 48), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
-        vertexShader: 'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-        fragmentShader: 'varying vec3 vP; void main(){ float h=normalize(vP).y*.5+.5; vec3 c=mix(vec3(.05,.02,.06),vec3(.42,.12,.04),pow(h,1.6)); gl_FragColor=vec4(c,1.0); }' })));
-    }
-    rocks.push({ rock, spin: new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(.6) });
-  }
+  // moons that carry each display around the ring
+  const RR = 19.5, PHI_F = 1.18, DSTEP = .5;   // PHI_F: the spot on the ring closest to you
+  const riderAt = (phi, out) => out.set(Math.cos(phi) * RR, .25, Math.sin(phi) * RR);
+  const riders = panels.map(() => { const g = new THREE.Group();
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(.55, 1), new THREE.MeshStandardMaterial({ color: 0x3a3550, roughness: .9, flatShading: true, emissive: 0x2a0d00 }));
+    g.add(m, sprite(gOrange, 3.4, .7)); ringSys.add(g); return { g, m }; });
 
-  const sn = innerWidth < 700 ? 1200 : 2600, spos = new Float32Array(sn * 3);
-  for (let i = 0; i < sn; i++) { const r = 30 + Math.random() * 90, t = Math.random() * 6.283, u = Math.random() * 2 - 1, s = Math.sqrt(1 - u * u); spos.set([r * s * Math.cos(t), r * u, r * s * Math.sin(t)], i * 3); }
+  const sn = innerWidth < 700 ? 1500 : 3000, spos = new Float32Array(sn * 3);
+  for (let i = 0; i < sn; i++) { const r = 120 + Math.random() * 200, t = Math.random() * 6.283, u = Math.random() * 2 - 1, s = Math.sqrt(1 - u * u); spos.set([r * s * Math.cos(t), r * u, r * s * Math.sin(t)], i * 3); }
   const sgeo = new THREE.BufferGeometry(); sgeo.setAttribute('position', new THREE.BufferAttribute(spos, 3));
-  const stars = new THREE.Points(sgeo, new THREE.PointsMaterial({ size: .16, color: 0xdfe3ff, transparent: true, opacity: .75, depthWrite: false })); scene.add(stars);
+  const stars = new THREE.Points(sgeo, new THREE.PointsMaterial({ size: .5, color: 0xdfe3ff, transparent: true, opacity: .8, depthWrite: false })); scene.add(stars);
+  scene.add(new THREE.AmbientLight(0x6a70b0, .5));
+  const dl = new THREE.DirectionalLight(0xffd0a0, 1.4); dl.position.copy(LIGHT).multiplyScalar(50); scene.add(dl);
 
-  scene.add(new THREE.AmbientLight(0x6a70b0, .55));
-  scene.add(new THREE.PointLight(0xff8a30, 3.2, 40, 1.4));
-  const rim = new THREE.DirectionalLight(0x8fa0ff, .5); rim.position.set(-4, 6, 10); scene.add(rim);
+  // the rocket
+  const rocket = new THREE.Group();
+  const white = new THREE.MeshStandardMaterial({ color: 0xeef0f8, roughness: .4, metalness: .2 }), orange = new THREE.MeshStandardMaterial({ color: 0xff6a1f, roughness: .5, emissive: 0x401000 });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(.32, .38, 1.8, 24), white); body.rotation.x = Math.PI / 2; rocket.add(body);
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(.32, .8, 24), orange); nose.rotation.x = Math.PI / 2; nose.position.z = 1.3; rocket.add(nose);
+  const win = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 16), new THREE.MeshBasicMaterial({ color: 0x8fb8ff })); win.position.set(0, .3, .35); rocket.add(win);
+  for (let k = 0; k < 3; k++) { const fin = new THREE.Mesh(new THREE.BoxGeometry(.05, .5, .55), orange); const a = k / 3 * Math.PI * 2;
+    fin.position.set(Math.cos(a) * .42, Math.sin(a) * .42, -.75); fin.rotation.z = a; rocket.add(fin); }
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(.28, 1.4, 16), new THREE.MeshBasicMaterial({ color: 0xffb040, transparent: true, opacity: .9, blending: THREE.AdditiveBlending }));
+  flame.rotation.x = -Math.PI / 2; flame.position.z = -1.55; rocket.add(flame);
+  const fGlow = sprite(gOrange, 1.6, .55); fGlow.position.z = -1.4; rocket.add(fGlow);
+  rocket.visible = false; scene.add(rocket);
+  const TRAIL = 40, trail = [], hist = [];
+  for (let i = 0; i < TRAIL; i++) { const s = sprite(gOrange, 1, 0); scene.add(s); trail.push(s); }
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const rocketPath = new THREE.CatmullRomCurve3([
+    V(28, 5, 18), V(26, 7, -8), V(6, 9, -28), V(-18, 7, -22), V(-28, 4, 2), V(-15, 2, 24),
+    FACE.clone().multiplyScalar(26).add(V(3, 1, 2)), FACE.clone().multiplyScalar(13), FACE.clone().multiplyScalar(4), V(0, 0, 0)], false, 'centripetal');
 
   let mx = 0, my = 0, smx = 0, smy = 0;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; });
-
   function resize() {
     renderer.setPixelRatio(Math.min(mobile() ? 1.5 : 2, devicePixelRatio || 1)); renderer.setSize(innerWidth, innerHeight, false);
-    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-    sys.rotation.z = mobile() ? -Math.PI / 2 : 0;
+    camera.aspect = innerWidth / innerHeight; camera.fov = mobile() ? 62 : 45; camera.updateProjectionMatrix();
   }
-  addEventListener('resize', resize); resize(); p = target;
+  addEventListener('resize', resize); resize();
 
-  const clock = new THREE.Clock(), v = new THREE.Vector3(), base = new THREE.Vector3(), look = new THREE.Vector3(), rp = new THREE.Vector3(), sp = new THREE.Vector3();
+  const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), look = new THREE.Vector3(), camP = new THREE.Vector3(), camL = new THREE.Vector3();
+  const chaseP = new THREE.Vector3(), chaseL = new THREE.Vector3(), rp = new THREE.Vector3(), fwd = new THREE.Vector3(), UP = V(0, 1, 0);
+  const clock = new THREE.Clock(); let first = true;
+
+  // camera follows the moon that is passing, then swings to the next one
+  function riderCam(a, outP, outL) {
+    const M = mobile();
+    const i0 = Math.min(K - 1, Math.floor(a)), fr = a - i0, w = ease(clamp((fr - .3) / .45));
+    riderAt(PHI_F + fr * DSTEP, tmp).applyMatrix4(ringSys.matrixWorld);
+    riderAt(PHI_F - (1 - fr) * DSTEP, tmp2).applyMatrix4(ringSys.matrixWorld);
+    const follow = tmp.lerp(tmp2, i0 < K - 1 ? w : 0);          // the moon currently on show
+    const az = -.05 + a * .07;                                 // slow orbit around the planet as you scroll
+    const dist = M ? 30 : 25, el = M ? .06 : .04;
+    outP.set(Math.sin(az) * dist, Math.sin(el) * dist, Math.cos(az) * dist);
+    outL.set(0, 0, 0).lerp(follow, M ? .18 : .22);
+  }
+
   function frame() {
     const dt = Math.min(.05, clock.getDelta()), t = clock.elapsedTime, M = mobile();
-    p = reduce ? target : lerp(p, target, 1 - Math.pow(.002, dt));
-    const q = ease(clamp(p - (N - 2)));
+    p = reduce ? target : lerp(p, target, 1 - Math.pow(.003, dt));
+    const a = clamp(p, 0, K - 1), r = clamp((p - T_ROCKET) / ROCKET_LEN), re = ease(r);
+    planetMat.uniforms.uT.value = t;
+    ringSys.updateMatrixWorld();
+    riders.forEach((rd, i) => { riderAt(PHI_F + (p - i) * DSTEP, rd.g.position); rd.m.rotation.x += dt * .5; rd.m.rotation.y += dt * .3; rd.g.visible = Math.abs(p - i) < 3.2; });
+    dust.rotation.y = -t * .01 - p * .05;
 
-    carousel.rotation.z = p * STEP + (reduce ? 0 : Math.sin(t * .25) * .015);
-    carousel.rotation.x = M ? 0 : -.18; carousel.rotation.y = M ? .25 : -.42;
-    rings.forEach((r, i) => { if (i !== 1) r.g.rotation.z += dt * r.sp * (reduce ? 0 : 1); });
-    sunRing.material.uniforms.uT.value = t; sunRing.rotation.set(1.1 + Math.sin(t * .3) * .1, t * .35, 0);
-    rocks.forEach(r => { if (!reduce) { r.rock.rotation.x += r.spin.x * dt; r.rock.rotation.y += r.spin.y * dt; } });
-    halo.material.opacity = .65 + Math.sin(t * 1.4) * .08;
-    const fadeQ = clamp(1 - q * 1.6); lastGlow.material.opacity = .75 * fadeQ; dust.material.opacity = .8 * fadeQ; stars.material.opacity = .75 * fadeQ; rings.forEach(r => r.mat.opacity = r.o * fadeQ);
-    stars.rotation.y = p * .05 + t * .004;
+    riderCam(a, camP, camL);
+    let k = 0;
+    if (r > 0) {
+      rocket.visible = r < .985;
+      const u = clamp(re, 0, .9999);
+      rocketPath.getPointAt(u, rp); rocketPath.getTangentAt(u, fwd);
+      rocket.position.copy(rp); rocket.lookAt(tmp.copy(rp).add(fwd));
+      flame.scale.set(1, 1 + Math.sin(t * 40) * .15, 1);
+      tmp2.copy(rp).setY(0).normalize();                                   // outward from the planet
+      chaseP.copy(rp).addScaledVector(fwd, -7).addScaledVector(UP, 3.2 * (1 - r)).addScaledVector(tmp2, 4 * (1 - r));
+      chaseL.copy(rp).addScaledVector(fwd, 3).lerp(V(0, 0, 0), .35 * (1 - r));
+      k = ease(clamp(r / .12));
+      camP.lerp(chaseP, k); camL.lerp(chaseL, k);
+      hist.unshift(rp.clone()); if (hist.length > TRAIL) hist.pop();
+    } else { rocket.visible = false; hist.length = 0; }
+    trail.forEach((s, i) => { const h = hist[i]; if (h && r > 0 && r < .97) { s.position.copy(h); s.material.opacity = (1 - i / TRAIL) * .35 * clamp(i / 4); s.scale.setScalar(.4 + i * .06); } else s.material.opacity = 0; });
 
     smx = lerp(smx, mx, .04); smy = lerp(smy, my, .04);
-    base.set(smx * .8, -smy * .5, M ? 26 : 17);
+    camP.x += smx * .9 * (1 - k); camP.y -= smy * .6 * (1 - k);
+    if (first) { camera.position.copy(camP); look.copy(camL); first = false; }
+    camera.position.lerp(camP, reduce ? 1 : .12); look.lerp(camL, reduce ? 1 : .12);
+    camera.lookAt(look);
+    camera.setViewOffset(innerWidth, innerHeight, lerp(M ? .55 : .4, 0, k) * innerWidth, (M ? .06 : 0) * (1 - k) * innerHeight, innerWidth, innerHeight);
+
+    const inn = clamp((r - .9) / .1);
+    ringMat.uniforms.uO.value = 1 - inn; dust.material.opacity = .7 * (1 - inn); atmo.material.opacity = .4 * (1 - inn);
+    stars.rotation.y = t * .003;
+
     scene.updateMatrixWorld();
-    rocks[N - 1].rock.getWorldPosition(rp);
-    look.set(0, 0, 0).lerp(rp, q);
-    v.copy(base).lerp(rp, q * .985);
-    camera.position.copy(v); camera.lookAt(look);
-    camera.setViewOffset(innerWidth, innerHeight, lerp(M ? 0 : .31, 0, q) * innerWidth, lerp(M ? .27 : 0, 0, q) * innerHeight, innerWidth, innerHeight);
-    camera.fov = (M ? 50 : 40) + q * 25; camera.updateProjectionMatrix();
-
-    sun.getWorldPosition(sp); playPivot.position.copy(sp); playPivot.quaternion.copy(camera.quaternion);
-
     panels.forEach((el, i) => {
-      rocks[i].rock.getWorldPosition(rp); rp.project(camera);
-      const x = (rp.x + 1) / 2 * innerWidth, y = (1 - rp.y) / 2 * innerHeight;
-      const d = p - i, o = clamp(1 - Math.abs(d) * 1.7) * clamp(1 - q * 3);
+      riders[i].g.getWorldPosition(tmp); tmp.project(camera);
+      const x = (tmp.x + 1) / 2 * innerWidth, y = (1 - tmp.y) / 2 * innerHeight;
+      const d = p - i, o = clamp(1 - Math.abs(d) * 2.4) * clamp(1 - r * 8);
       el.style.opacity = o.toFixed(3); el.style.visibility = o > .01 ? 'visible' : 'hidden'; el.style.pointerEvents = o > .6 ? 'auto' : 'none';
-      const h = el.offsetHeight;
-      const px = M ? 20 - d * innerWidth * .7 : x + 70, py = M ? Math.min(innerHeight - h - 40, y + 64) : y - h / 2;
-      el.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) scale(${lerp(.92, 1, clamp(1 - Math.abs(d))).toFixed(3)})`;
+      const h = el.offsetHeight, wd = el.offsetWidth;
+      let px, py;
+      const gap = M ? 26 : 46;
+      px = Math.max(12, Math.min(innerWidth - wd - 14, x + gap)); py = Math.max(60, Math.min(innerHeight - h - 24, y - h * .55));
+      el.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) scale(${lerp(.8, 1, clamp(1 - Math.abs(d) * 1.5)).toFixed(3)})`; el.style.transformOrigin = 'left center';
     });
-    showFinal(clamp(p - (N - 2)));
-    common();
+    overlays(r);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
